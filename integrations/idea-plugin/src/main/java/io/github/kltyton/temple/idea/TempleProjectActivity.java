@@ -5,7 +5,7 @@ import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.projectRoots.ProjectJdkTable;
 import com.intellij.openapi.projectRoots.Sdk;
-import com.intellij.openapi.startup.StartupActivity;
+import com.intellij.openapi.startup.ProjectActivity;
 import com.intellij.openapi.externalSystem.service.project.manage.ProjectDataImportListener;
 import com.intellij.openapi.externalSystem.service.execution.ExternalSystemJdkUtil;
 import com.intellij.openapi.externalSystem.service.execution.ExternalSystemJdkException;
@@ -26,16 +26,18 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
 import org.jetbrains.plugins.gradle.settings.GradleProjectSettings;
 import org.jetbrains.plugins.gradle.settings.GradleSettings;
 import org.jetbrains.plugins.gradle.settings.DistributionType;
 import org.jetbrains.plugins.gradle.util.GradleConstants;
 
-public final class TempleProjectActivity implements StartupActivity.DumbAware {
+public final class TempleProjectActivity implements ProjectActivity {
     private static final Logger LOG = Logger.getInstance(TempleProjectActivity.class);
 
     @Override
-    public void runActivity(Project project) {
+    public Object execute(Project project, Continuation<? super Unit> continuation) {
         CompatSourceModel sources = new CompatSourceModel(project);
         sources.refresh();
         project.getMessageBus().connect(project).subscribe(ProjectDataImportListener.TOPIC, new ProjectDataImportListener() {
@@ -77,6 +79,7 @@ public final class TempleProjectActivity implements StartupActivity.DumbAware {
             @Override public void jdkNameChanged(Sdk sdk, String previousName) { scheduleLink(project); }
         });
         ExternalProjectsManager.getInstance(project).runWhenInitialized(() -> linkTargets(project));
+        return Unit.INSTANCE;
     }
 
     private static void scheduleLink(Project project) {

@@ -1,12 +1,13 @@
 <idea-plugin>
     <id>io.github.kltyton.temple.idea</id>
     <name>KltytonTemple</name>
-    <version>1.6.0</version>
+    <version>1.6.1</version>
     <vendor url="https://github.com/kltyton/KltytonTemple">kltyton</vendor>
     <description>Multi-version Minecraft project creation, independent Gradle targets and SDK-aware compatibility source roots.</description>
-    <idea-version since-build="262" until-build="262.*"/>
+    <idea-version since-build="262"/>
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.java</depends>
+    <depends>com.intellij.gradle</depends>
     <depends>org.jetbrains.plugins.gradle</depends>
     <depends>com.demonwav.minecraft-dev</depends>
     <extensions defaultExtensionNs="com.demonwav.minecraft-dev">

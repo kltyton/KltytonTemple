@@ -58,7 +58,7 @@ Replace hyphens and dots in target IDs with underscores: `fabric-1.21.1` becomes
 
 During project creation, Default editing target lists the Minecraft / loader combinations already added to the matrix. It controls common on first import and the default root tasks. Removing that target selects the first remaining entry; another entry can be chosen from the dropdown.
 
-With extension 1.6.0 and all Gradle projects synchronized, other compat directories are registered in matching common source-set modules and use those targets' SDKs. Incomplete models retain existing ownership and report the affected targets. Complete models also report paths used by no target. Shared main keeps one editing environment; changing the default does not copy sources.
+With extension 1.6.0 or later and all Gradle projects synchronized, other compat directories are registered in matching common source-set modules and use those targets' SDKs. Incomplete models retain existing ownership and report the affected targets. Complete models also report paths used by no target. Shared main keeps one editing environment; changing the default does not copy sources.
 
 When a target directory is removed or renamed, the extension detaches its old Gradle project and removes its cached project data and modules. Cleanup applies only to missing target directories directly under `targets`.
 
